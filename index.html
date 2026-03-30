@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Betuu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin:0;
+  background: black;
+  color:white;
+  font-family: 'Segoe UI';
+  text-align:center;
+  overflow:hidden;
+}
+
+.container { padding:30px; }
+
+button {
+  padding:15px 25px;
+  margin:10px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  background:#ff4d6d;
+  color:white;
+}
+
+input {
+  padding:12px;
+  border-radius:8px;
+  border:none;
+}
+
+.hidden { display:none; }
+
+#text {
+  margin-top:20px;
+  font-size:20px;
+  max-width:750px;
+  margin:auto;
+  min-height:140px;
+  line-height:1.6;
+}
+
+/* Hearts */
+.heart {
+  position:absolute;
+  color:red;
+  animation:float 6s linear infinite;
+}
+@keyframes float {
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3.mp4" type="audio/mp3">
+</audio>
+
+<!-- 🔐 LOGIN -->
+<div id="login" class="container">
+<h2>Only for Someone Special 💌</h2>
+
+<p>
+Agar tumhe yeh date yaad hai…  
+toh shayad abhi bhi main tumhari life me hu… ❤️  
+</p>
+
+<input type="password" id="pass" placeholder="Enter Password">
+<br><br>
+<button onclick="checkPass()">Open My Heart</button>
+</div>
+
+<!-- ❤️ MAIN -->
+<div id="main" class="hidden container">
+
+<h1>Hi Divyanshi ❤️</h1>
+
+<p id="intro"></p>
+
+<button onclick="show('sorry')">🥺 Sorry</button>
+<button onclick="show('proposal')">💍 Proposal</button>
+<button onclick="show('heart')">❤️ My Heart</button>
+
+<div id="text"></div>
+
+<br><br>
+<button onclick="final()">Give One More Chance ❤️</button>
+
+</div>
+
+<script>
+
+// 🎵 Play music after first click
+document.body.addEventListener('click', function(){
+  document.getElementById("bgMusic").play();
+}, {once:true});
+
+// 🔐 PASSWORD
+function checkPass(){
+  var p=document.getElementById("pass").value;
+
+  if(p==="29-05-2025"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("main").classList.remove("hidden");
+
+    typeIntro();
+    hearts();
+  } else {
+    alert("Shayad password galat hai… ya shayad yaadein… 💔");
+  }
+}
+
+// 💬 Typing effect
+function typeText(el,text,speed=35){
+  let i=0;
+  el.innerHTML="";
+  function t(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(t,speed);
+    }
+  }
+  t();
+}
+
+// 💔 INTRO
+function typeIntro(){
+let txt=`Pata nahi tum abhi kya feel kar rahi ho...  
+gussa... ya bas door rehna chahti ho...  
+
+Par main bas itna janta hu Divyanshi...  
+ki main tumhe khona nahi chahta...  
+
+Tum meri aadat nahi ho...  
+tum meri zarurat ho...  
+
+Aur shayad maine sabse badi galti yahi ki...  
+ki main tumhari value samajh kar bhi sahi se dikha nahi paya... 💔`;
+typeText(document.getElementById("intro"),txt);
+}
+
+// 🥺 SORRY
+function show(type){
+let t="";
+
+if(type==="sorry"){
+t=`Mujhe pata hai maine tumhe hurt kiya...  
+aur shayad tum deserve bhi nahi karti thi yeh sab...  
+
+Main har din apni galti feel karta hu...  
+har woh moment yaad aata hai jahan main better ho sakta tha...  
+
+Divyanshi... main sach me sorry hu...  
+sirf bolne ke liye nahi... feel karne ke liye...  
+
+Agar tum ek chance dogi...  
+toh main sirf words nahi... apni actions se sab theek karunga...  
+
+Please mujhe maaf kar do... 💔`;
+}
+
+if(type==="proposal"){
+t=`Main tumhe sirf aaj ke liye nahi...  
+apni puri life ke liye chahta hu...  
+
+Main har subah tumhare saath uthna chahta hu...  
+har problem me tumhara haath pakadna chahta hu...  
+
+Main tumhe sirf girlfriend nahi...  
+apni future wife manta hu...  
+
+Divyanshi... kya tum firse mera haath pakdogi...? ❤️`;
+}
+
+if(type==="heart"){
+t=`Mujhe nahi pata pyar ko kaise explain karte hain...  
+
+Par jo bhi hai... wo tum ho...  
+
+Tumhari smile meri peace hai...  
+tumhari care meri strength hai...  
+
+Tum bina sab kuch hai... par kuch bhi nahi...  
+
+Sach bolu... toh main strong nahi hu...  
+main bas tumhare bina toot raha hu...  
+
+Please mat jao... 💔❤️`;
+}
+
+typeText(document.getElementById("text"),t);
+}
+
+// ❤️ FINAL
+function final(){
+alert("Main yahin hu… aur hamesha rahunga… bas tum wapas aa jao ❤️");
+}
+
+// 💖 Hearts
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+}
+
+</script>
+
+</body>
+</html>
